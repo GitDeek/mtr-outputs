@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata: job 210062 in depth</title>
+<meta name="claude:search" content="A scroll-driven 3D story of one tract's chain of title: every deed's surveyed shape stacked by year like layers in a core sample, from the 1856 land scrip and 1857 original survey to the 2026 deed. Shows the missing link, the corner fits between deeds, a boundary conflict with an adjoining original survey, and the encumbrances as rings around the stack, then a free-orbit explorer and a timeline ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eeebe4,#090c10);--ink:light-dark(#15181d,#ece6d8);--mute:light-dark(#5a616c,#8e96a3);--rule:light-dark(#d3cec3,#232a34);
+--card:light-dark(rgba(238,235,228,.88),rgba(9,12,16,.80));--acc:light-dark(#cf1d44,#ff4f6d);
+--c1857:light-dark(#7b6a45,#dcd1b8);--c1882:light-dark(#a06a10,#e6b25a);--c1924:light-dark(#1d7a6c,#6fc7b8);--c1968:light-dark(#3249c4,#97a9ff);
+--c2026:light-dark(#0f1216,#ffffff);--cadj:light-dark(#8a909a,#5a6270);--c1985:light-dark(#b46a00,#f4b44f);
+--e-affects:light-dark(#b46a00,#f4b44f);--e-lien:light-dark(#cf1d44,#ff4f6d);--e-pending:light-dark(#7a3fc0,#c39bff);--e-benefit:light-dark(#1d7a6c,#6fc7b8);--e-released:light-dark(#6f7680,#a3abb6);--e-info:light-dark(#8a909a,#6b7381);--e-clear:light-dark(#5f6670,#b4bcc7);--e-offsite:light-dark(#8a909a,#5a6270)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;transition:background-color .4s,color .4s}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,7.4vw,104px);font-weight:400;font-variation-settings:"opsz" 144}
+h1 em{font-style:italic;color:var(--acc)}
+h2{font-size:clamp(28px,3.4vw,42px);font-variation-settings:"opsz" 96}
+h3{font-size:20px}
+p{margin:.55em 0}
+.num,.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule);min-height:44px;padding:0 14px;border-radius:2px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* fixed stage */
+#stage{position:fixed;inset:0;z-index:0;touch-action:pan-y}
+#stage canvas{display:block;width:100%;height:100%}
+body.explore #stage{touch-action:none;z-index:4}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font:500 12.5px/1.2 "Inter Tight",sans-serif;color:var(--ink);will-change:transform,opacity;text-shadow:0 0 5px var(--bg),0 0 10px var(--bg)}
+.lb b{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.lb.yr{font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
+.lb.now{font:italic 400 34px Fraunces,serif;color:var(--acc);text-shadow:0 0 12px var(--bg)}
+.lb.ring{font:500 11.5px "JetBrains Mono",monospace}
+header.top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);pointer-events:none}
+header.top>*{pointer-events:auto}
+.mark{font:500 15px/1 Fraunces,serif;letter-spacing:.01em;margin-right:auto;display:flex;align-items:baseline;gap:10px}
+.mark span{font:400 13px "Inter Tight",sans-serif;color:var(--mute)}
+header.top button{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;font-size:14px;min-height:40px}
+#prog{position:fixed;left:0;top:0;height:2px;background:var(--acc);z-index:7;width:0}
+/* story */
+main#story{position:relative;z-index:2;pointer-events:none}
+.ch{min-height:118vh;display:flex;align-items:center;padding:12vh max(4vw,16px)}
+.card{pointer-events:auto;max-width:460px;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--rule);border-radius:3px;padding:22px 24px 20px;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.card.in{opacity:1;transform:none}
+.card .when{font:italic 400 18px Fraunces,serif;color:var(--acc);margin-bottom:6px}
+.card h2{margin-bottom:10px}
+.card p{font-size:16px}
+.card .src{font-size:13px;color:var(--mute);margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px;border-top:1px solid var(--rule);padding-top:12px}
+.kv b{display:block;font:400 26px/1.05 Fraunces,serif}
+.kv span{font-size:13px;color:var(--mute)}
+.kv .hot b{color:var(--acc)}
+figure.scan{margin:14px 0 0;perspective:900px;cursor:zoom-in}
+figure.scan img{display:block;width:100%;max-height:250px;object-fit:cover;object-position:top;border-radius:2px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transform:rotateX(8deg) rotateZ(-1.2deg);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+figure.scan:hover img{transform:none}
+figure.scan figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.hero{min-height:100vh;align-items:flex-end;padding-bottom:12vh}
+.hero .in{max-width:900px;pointer-events:auto}
+.hero p.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin-top:18px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:26px}
+.figs div b{display:block;font:400 clamp(30px,3.6vw,44px)/1 Fraunces,serif}
+.figs div span{font-size:14px;color:var(--mute)}
+.figs .hot b{color:var(--acc)}
+.cue{margin-top:30px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--acc),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+ul.list{list-style:none;padding:0;margin:10px 0 0}
+ul.list li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+ul.list li .m{color:var(--mute)}
+.chip{display:inline-block;font:500 11.5px "JetBrains Mono",monospace;padding:1px 7px;border:1px solid currentColor;border-radius:2px;margin-left:6px;vertical-align:1px}
+.legend3{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend3 i{display:inline-block;width:18px;height:2px;margin-right:6px;vertical-align:middle}
+/* explore dock */
+#dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,30px);z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--rule);border-radius:3px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;max-width:calc(100vw - 24px)}
+body.explore #dock{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#dock label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+#dock input[type=range]{width:min(260px,44vw);accent-color:var(--acc)}
+#dock .y{font:400 22px Fraunces,serif;min-width:3.2ch;text-align:center}
+#tip{position:fixed;z-index:8;pointer-events:none;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--rule);padding:8px 10px;font-size:13px;border-radius:2px;max-width:280px;opacity:0;transition:opacity .15s}
+#tip b{display:block;font-weight:600}
+/* rail */
+#rail{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:2px}
+#rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;font:400 12px "JetBrains Mono",monospace;color:var(--mute);min-height:30px;padding:0 2px}
+#rail a i{display:block;width:10px;height:2px;background:var(--rule);transition:width .3s,background .3s}
+#rail a.on{color:var(--ink)}#rail a.on i{width:26px;background:var(--acc)}
+#rail a span{opacity:0;transition:opacity .3s}#rail:hover a span,#rail a.on span{opacity:1}
+/* ledger */
+#ledger{position:relative;z-index:5;background:var(--bg);border-top:1px solid var(--rule);padding:clamp(40px,7vw,96px) max(4vw,16px) 40px}
+#ledger .wrap{max-width:1240px;margin:0 auto}
+#ledger p.sub{color:var(--mute);max-width:70ch}
+.tl{margin-top:26px}
+.tl .ax,.tl .row{display:grid;grid-template-columns:minmax(0,24em) minmax(0,1fr);gap:14px;align-items:center}
+.tl .row{min-height:34px;border-top:1px solid var(--rule)}
+.tl .row .n{font-size:14px;line-height:1.25;padding:5px 0}
+.tl .row .n .m{color:var(--mute);margin-right:6px}
+.tl .tr{position:relative;height:34px}
+.tl .tr i{position:absolute;top:12px;height:10px;border-radius:1px;transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both;animation-play-state:paused}
+.tl.go .tr i{animation-play-state:running}
+@keyframes grow{from{transform:scaleX(0)}}
+.tl .tr i.pt{width:3px!important}
+.tl .tr i.gap{background:repeating-linear-gradient(-45deg,var(--acc) 0 3px,transparent 3px 7px)!important;outline:1px solid var(--acc)}
+.tl .tr i.open:after{content:"";position:absolute;right:-7px;top:-3px;border:8px solid transparent;border-left:7px solid;border-left-color:inherit;border-right:0}
+.tl .ax .tr{height:26px}
+.tl .ax .tr span{position:absolute;top:4px;font:400 12px "JetBrains Mono",monospace;color:var(--mute);transform:translateX(-50%)}
+.tl h3{margin:26px 0 6px}
+.tl .row.enc{align-items:start}
+.tl .row.enc .n{padding:8px 0}.tl .row.enc .tr{margin-top:6px}
+.tl .fx{display:block;color:var(--mute);font-size:13.5px;margin-top:3px;max-width:60ch}
+@media(max-width:700px){.tl .ax,.tl .row{grid-template-columns:minmax(0,1fr)}.tl .row{padding-top:6px}.tl .ax .n{display:none}.tl .row .tr{height:20px}.tl .tr i{top:4px}}
+footer{font-size:14px;color:var(--mute);margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+#lightbox{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#nowebgl{display:none;position:fixed;inset:auto 16px 16px 16px;z-index:3;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.ch{align-items:flex-start;padding-top:56vh;padding-bottom:4vh}.ch.hero{align-items:flex-end;padding-top:12vh}.card{max-width:none;padding:16px 16px 14px}.card p{font-size:15px}figure.scan img{max-height:150px}#rail{display:none}.mark span{display:none}.kv b{font-size:21px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header class="top">
+  <div class="mark">Strata <span>Job 210062 · chain of title in depth</span></div>
+  <button id="explorebtn" type="button">Explore in 3D</button>
+</header>
+
+<nav id="rail" aria-label="Chapters"></nav>
+
+<main id="story">
+  <section class="ch hero" data-k="0" id="top"><div class="in">
+    <h1>125.409 acres,<br><em>169 years</em> deep.</h1>
+    <p class="lede">Job 210062, Survey 385, Abstract 98, Bexar County. Every deed in the chain of title is drawn on its own surveyed shape and stacked by the year it was made, like layers in a core sample. Scroll to move through time, from the 1856 land scrip to the 2026 deed.</p>
+    <div class="figs" id="figs"></div>
+    <div class="cue"><i></i>Scroll to begin in 1856</div>
+  </div></section>
+
+  <section class="ch" data-k="1" id="scrip"><div class="card">
+    <div class="when">April 1, 1856</div>
+    <h2>The paper comes before the land</h2>
+    <p>The General Land Office issues Land Scrip No. 222: 640 acres to the Buffalo Bayou, Brazos and Colorado Rail-Way Company for a completed section of railroad. The scrip is a right to land, not land. It must be located on vacant public domain within twelve months.</p>
+    <figure class="scan" data-full="img/land-scrip-222-1856.jpg"><img src="img/land-scrip-222-1856.jpg" alt="Land Scrip No. 222, General Land Office, 1856, with an engraving of a train"><figcaption>GLO Bexar Scrip file 423, Abstract 98. Tap to enlarge.</figcaption></figure>
+  </div></section>
+
+  <section class="ch" data-k="2" id="survey"><div class="card">
+    <div class="when">March 19 and April 4, 1857</div>
+    <h2>Severance from the sovereign</h2>
+    <p>Francis Giraud locates the scrip as Survey No. 385 on the waters of Culebra Creek: 10 calls, closing within 6.5 varas. Sixteen days later he surveys No. 369 next door for Manuel Escalera. The two sets of notes share Survey 385's lower west line call for call, so they fit together with no overlap.</p>
+    <div class="kv"><div><b>640.69</b><span>acres computed, Survey 385</span></div><div><b>1:1,325</b><span>closure, 1857 varas</span></div><div><b>0.000</b><span>acres of overlap, 385 and 369</span></div></div>
+    <figure class="scan" data-full="img/sur385-field-notes-1857.jpg"><img src="img/sur385-field-notes-1857.jpg" alt="Field notes of Survey 385, signed by F. Giraud, March 19, 1857"><figcaption>Giraud's field notes for Survey 385. Chain carriers Roque Flores and Estevan Garza.</figcaption></figure>
+  </div></section>
+
+  <section class="ch" data-k="3" id="gap"><div class="card">
+    <div class="when">1859 to 1882</div>
+    <h2>Twenty-three years with no deed</h2>
+    <p>The state patents Survey 385 to Samuel A. Maverick, assignee (Patent No. 286, Vol. 4, about August 21, 1859). The next recorded owner is Amanda J. Dignowity in 1882, and no deed between them has been found. All 11 Maverick-to-Dignowity index entries were read; none is Survey 385. That is the flickering layer.</p>
+    <p class="src">Flag G1. Next: GLO Miscellaneous Deeds file 129, cited on the scrip jacket, and Amanda J. Dignowity's other Survey 385 deeds for a source recital.</p>
+  </div></section>
+
+  <section class="ch" data-k="4" id="gass"><div class="card">
+    <div class="when">June 24, 1882</div>
+    <h2>Charles Gass buys in</h2>
+    <p>Amanda J. Dignowity sells Charles Gass 200 acres out of the northwest corner of Survey 385 for $500 (Deed Vol 23 Pg 196). The four calls close exactly. In 1883 she adds 300 acres of the southwest portion for $750 (Vol 21 Pg 599), described only by its neighbors, with no calls to draw.</p>
+    <div class="kv"><div><b>200.01</b><span>acres computed, 1882 deed</span></div><div><b>68.0</b><span>acres of Otto's later share from this deed</span></div><div><b>56.5</b><span>acres from the 1883 deed</span></div></div>
+  </div></section>
+
+  <section class="ch" data-k="5" id="partition"><div class="card">
+    <div class="when">February 20, 1924</div>
+    <h2>Three brothers, three unequal shares</h2>
+    <p>Charles Gass and the heirs of Susie Gass partition the farm, surveyed by Louis Polk. Each deed recites 122.66 acres, but the calls do not agree. Otto also takes 129.25 acres in Survey 84. Each share carries a $3,798.42 vendor's lien note to the eight sisters, and no release of Otto's has been found (F6).</p>
+    <div class="kv"><div><b>124.59</b><span>acres, Robert</span></div><div><b>124.56</b><span>acres, Otto</span></div><div class="hot"><b>118.31</b><span>acres, Fritz (closes 1:715)</span></div></div>
+  </div></section>
+
+  <section class="ch" data-k="6" id="fit"><div class="card">
+    <div class="when">March 8, 1968</div>
+    <h2>Same land, proven</h2>
+    <p>Otto E. and Edna C. Gass deed 125.955 acres to their son Oscar (Vol 5921 Pg 714). Fitted to Otto's 1924 corners, the 1968 calls miss by about 30 feet, which is normal for 1924 vara work. The red needles show each corner's miss, 20 times longer than life. The two tracts share 123.56 acres, and the 1968 tract never touches Robert's, so flag F7 is closed.</p>
+    <div class="kv"><div><b>7</b><span>corners matched</span></div><div><b>30.1 ft</b><span>rms after the best fit</span></div><div><b>1.0092</b><span>scale, 1968 over 1924</span></div></div>
+  </div></section>
+
+  <section class="ch" data-k="7" id="strip"><div class="card">
+    <div class="when">January 9, 1985, and September 6, 2005</div>
+    <h2>A strip out, an estate through</h2>
+    <p>The Gasses convey a 60-foot strip, 0.489 acres, to John A. Senneff (OPR 3300/1941), keeping an access easement over it to Gass Road that still benefits the land (E4). In 2005 Oscar W. Gass, as executor of Catherine W. Gass's estate, deeds the tract to himself (Doc 20050205116). The probate proof for that estate is still to be pulled (F2).</p>
+  </div></section>
+
+  <section class="ch" data-k="8" id="landman"><div class="card">
+    <div class="when">September 18 and November 12, 2026</div>
+    <h2>Landman Development</h2>
+    <p>James Michael McKee, executor of Oscar W. Gass's estate, conveys 125.409 acres to Landman Development, LP (Doc 20260184203). The LP then converts to an LLC, which now holds title (Doc 20260221167). The 2026 survey lands on the 1968 description within about a foot. The needles here are 50 times longer than life.</p>
+    <div class="kv"><div><b>5</b><span>corners matched to 1968</span></div><div><b>1.02 ft</b><span>rms after the best fit</span></div><div><b>1:955,121</b><span>closure of the 2026 calls</span></div></div>
+    <p class="src">Open: probate proof for Oscar W. Gass's estate (F1, ticket T3). 125.955 less 0.489 is not 125.409, but the slivers are resurvey differences, not a title gap (F3).</p>
+  </div></section>
+
+  <section class="ch" data-k="9" id="f9"><div class="card">
+    <div class="when">Flag F9</div>
+    <h2><span id="wac">5.64</span> acres across an 1857 line</h2>
+    <p>Giraud's notes put a 166-vara jog in Survey 385's lower west line, and Survey 369's notes repeat it. The southwest part of the 2026 tract runs west of that jog, into Survey 369 (Escalera, Abstract 225), in a wedge about 180 feet wide. The glowing wall is the 1857 line.</p>
+    <div class="kv"><div class="hot"><b>5.64</b><span>acres, 385 hung from its NW corner</span></div><div class="hot"><b>5.12</b><span>acres, hung from Sur. 84's SE corner</span></div><div><b>0</b><span>acres, if Polk's 1924 jog is the line</span></div></div>
+    <p class="src">On the record, not yet on the ground. RPLS: search for Giraud's jog stake and the SE corner of Survey 84 before platting.</p>
+    <figure class="scan" data-full="img/sur369-field-notes-1857.jpg"><img src="img/sur369-field-notes-1857.jpg" alt="Field notes of Survey 369 for Manuel Escalera, April 4, 1857"><figcaption>Survey 369 field notes, April 4, 1857 (GLO Bexar Donation file 1498).</figcaption></figure>
+  </div></section>
+
+  <section class="ch" data-k="10" id="matters"><div class="card">
+    <div class="when">Encumbrances</div>
+    <h2>What rides on the land</h2>
+    <p>Each ring sits at the year its instrument was recorded. The 2026 liens stack on top. What each one does is in the ledger at the end.</p>
+    <div class="legend3" id="encleg"></div>
+    <ul class="list" id="enclist"></ul>
+  </div></section>
+
+  <section class="ch" data-k="11" id="open"><div class="card">
+    <div class="when">Before a plat</div>
+    <h2>What still stands open</h2>
+    <ul class="list" id="reqlist"></ul>
+  </div></section>
+
+  <section class="ch" data-k="12" id="explore"><div class="card">
+    <div class="when">Your turn</div>
+    <h2>Take the controls</h2>
+    <p>Drag to turn the stack. Hover a layer for its numbers. Slide through the years, or press Play to watch 170 years of record build in twelve seconds.</p>
+  </div></section>
+</main>
+
+<div id="dock" role="group" aria-label="3D controls">
+  <button id="play" type="button">Play</button>
+  <label><span class="y" id="yv">2026</span><input type="range" id="yr" min="1856" max="2026" step="0.5" value="2026" aria-label="Year"></label>
+  <button id="tenc" type="button" aria-pressed="true">Rings</button>
+  <button id="tfit" type="button" aria-pressed="true">Fits</button>
+  <button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button>
+  <button id="reset" type="button">Reset</button>
+</div>
+
+<section id="ledger"><div class="wrap">
+  <h2>The record, in time</h2>
+  <p class="sub">Who held the land, and what rode on it, from the scrip to the certification date. Hatched red is the gap with no deed. An arrow means the matter is still running.</p>
+  <div class="tl" id="tl"></div>
+  <footer id="foot"></footer>
+</div></section>
+
+<div id="lightbox" role="dialog" aria-label="Scan"><img alt=""></div>
+<div id="nowebgl">This device could not start 3D. The story and the ledger still read in full.</div>
+
+<script id="data" type="application/json">{"job":"210062","tract":"125.409 acres out of the B.B.B. & C.R.R. Co. Survey No. 385, Abstract 98, County Block 4410, Bexar County, Texas (Gass Road, San Antonio 78253)","owner":"Landman Development, LLC","certified":"2026-12-08","prepared":"2026-12-13","status":"Working draft for RPLS review. Not a title opinion or commitment.","headline":"Title runs back to the 1859 patent, with one missing link","tracts":[{"id":"S385","year":1857,"role":"sovereign","label":"Survey 385 original field notes (640 ac)","acres":640.687,"stated":640,"ratio":1325,"misft":18.02,"unit":"vrs","m":[[3.9108,2.6544],[0.5144,4.2043],[-1.2016,0.444],[-0.7821,0.2526],[-2.0642,-2.6399],[-0.0799,-2.9998],[2.559,-3.0127],[2.5752,0.3206],[4.2585,0.3124],[4.2699,2.6402],[3.8977,2.642],[3.9108,2.6544]],"fit":null},{"id":"D1882","year":1882,"role":"chain","label":"Dignowity to Charles Gass, 200 ac (NW corner of Sur. 385)","acres":200.009,"stated":200,"ratio":0,"misft":0.0,"unit":"vrs","m":[[-1.2428,0.3576],[0.6595,-0.5105],[2.3893,3.2801],[0.487,4.1482],[-1.2428,0.3576]],"fit":null},{"id":"R1924","year":1924,"role":"adjoiner","label":"Partition: Charles Gass et al. to Robert Gass, 122.66 ac (NW corner)","acres":124.585,"stated":122.66,"ratio":6041,"misft":1.56,"unit":"vrs","m":[[0.5144,4.2043],[2.3481,3.4058],[1.5413,1.461],[1.5046,1.477],[1.2918,0.9638],[-0.5919,1.784],[0.5129,4.2049],[0.5144,4.2043]],"fit":null},{"id":"O1924","year":1924,"role":"chain","label":"Partition: Charles Gass et al. to Otto E. Gass, Tract 1, 122.66 ac","acres":124.561,"stated":122.66,"ratio":701,"misft":15.14,"unit":"vrs","m":[[-0.5919,1.784],[1.2918,0.9638],[0.7085,-0.4423],[1.0168,-1.8363],[-1.439,-0.7414],[-0.4911,1.3358],[-0.7458,1.4467],[-0.5981,1.7702],[-0.5919,1.784]],"fit":{"target":"T1968","rms":30.12,"rot":1.0295,"scale":1.00924,"res":[[0,0,20.5],[1,1,19.41],[2,2,55.52],[3,3,31.65],[4,4,21.68],[5,5,23.51],[6,6,21.17]]}},{"id":"O1924B","year":1924,"role":"context","label":"Otto E. Gass, Tract 2, 129.25 ac (Survey 84)","acres":129.253,"stated":129.25,"ratio":0,"misft":0.0,"unit":"vrs","m":[[-0.7458,1.4467],[-4.9894,3.4735],[-4.4734,4.5538],[-0.2298,2.5271],[-0.7458,1.4467]],"fit":null},{"id":"F1924","year":1924,"role":"adjoiner","label":"Partition: Charles Gass et al. to Fritz P. Gass, 122.66 ac (SW portion)","acres":118.31,"stated":122.66,"ratio":715,"misft":19.72,"unit":"vrs","m":[[-1.2428,0.3576],[-0.7458,1.4467],[-0.4911,1.3358],[-1.439,-0.7414],[1.0168,-1.8363],[1.2088,-2.7043],[-0.9367,-2.6657],[-2.4346,-2.4277],[-1.1833,0.3142],[-1.2597,0.3475],[-1.2428,0.3576]],"fit":null},{"id":"T1968","year":1968,"role":"chain","label":"Otto E. & Edna C. Gass to Oscar Gass, 125.955 ac","acres":125.969,"stated":125.955,"ratio":302121,"misft":0.04,"unit":"ft","m":[[-0.6116,1.7893],[1.3088,0.9544],[0.715,-0.4974],[1.0483,-1.8329],[-1.4527,-0.7246],[-0.5043,1.3553],[-0.7541,1.4662],[-0.6117,1.7893],[-0.6116,1.7893]],"fit":{"target":"T2026","rms":1.02,"rot":9.2558,"scale":0.99976,"res":[[1,3,1.16],[2,4,1.14],[3,5,0.93],[4,6,0.29],[5,7,1.26]]}},{"id":"S1985","year":1985,"role":"outconveyance","label":"Gass to Senneff, 0.489 ac (60-ft strip, out-conveyed)","acres":0.489,"stated":0.489,"ratio":555105,"misft":0.0,"unit":"ft","m":[[-0.6116,1.7893],[-0.7548,1.4646],[-0.6999,1.4402],[-0.5566,1.7653],[-0.6116,1.7893],[-0.6116,1.7893]],"fit":null},{"id":"T2026","year":2026,"role":"chain","label":"Gass Estate to Landman Development, LP, 125.409 ac","acres":125.409,"stated":125.409,"ratio":955121,"misft":0.01,"unit":"ft","m":[[-0.5562,1.7653],[0.2336,1.4215],[0.6496,1.2405],[1.3097,0.9551],[0.7139,-0.4977],[1.048,-1.8321],[-1.4524,-0.7245],[-0.5041,1.354],[-0.6993,1.4403],[-0.5562,1.7654],[-0.5562,1.7653]],"fit":null},{"id":"S369","year":1857,"role":"adjoiner","label":"Survey 369 original field notes, Manuel Escalera (640 ac), corrected notes","acres":640.304,"stated":640,"ratio":3218,"misft":7.84,"unit":"vrs","m":[[-5.3966,2.3584],[-0.7821,0.2526],[-2.0642,-2.6399],[-7.2026,-1.708],[-7.1669,5.6086],[-4.8252,3.6241],[-5.3995,2.3656],[-5.3966,2.3584]],"fit":null}],"wedge":[[-0.7821,0.2526],[-0.968,0.3374],[-1.4524,-0.7245],[-1.2541,-0.8123],[-0.7821,0.2526]],"wedge_ac":5.636,"overlaps":{"Otto1924 vs 1968":{"a":"O1924","b":"T1968","q":"Does the 1968 deed describe the same land Otto received in 1924?","ao":0.999,"bo":2.408,"both":123.561},"1968 vs 2026":{"a":"T1968","b":"T2026","q":"What of the 125.955 ac is not in the 125.409 ac (Senneff strip + residual)?","ao":0.577,"bo":0.017,"both":125.392},"Strip vs 1968":{"a":"S1985","b":"T1968","q":"Is the 0.489 ac Senneff strip inside the 1968 tract?","ao":0.003,"bo":125.483,"both":0.487},"Strip vs 2026":{"a":"S1985","b":"T2026","q":"Does the 2026 description exclude the Senneff strip cleanly?","ao":0.489,"bo":125.409,"both":0},"Robert vs 1968":{"a":"R1924","b":"T1968","q":"F7: does any of Robert's 1924 tract fall inside the 1968 / 2026 tract?","ao":124.585,"bo":125.969,"both":0},"Fritz vs 1968":{"a":"F1924","b":"T1968","q":"Does any of Fritz's 1924 tract fall inside the 1968 tract?","ao":117.28,"bo":124.939,"both":1.031},"Otto vs Dignowity 1882":{"a":"O1924","b":"D1882","q":"Which 1880s Dignowity deed is Otto's tract out of (200 ac of 1882 or 300 ac of 1883)?","ao":56.516,"bo":131.965,"both":68.044},"2026 vs Survey 385":{"a":"T2026","b":"S385","q":"Is the 2026 tract wholly within Survey 385 as originally surveyed?","ao":5.636,"bo":520.913,"both":119.774},"2026 vs Survey 369":{"a":"T2026","b":"S369","q":"F9: does any of the 2026 tract lie in Survey 369 (Escalera) as originally surveyed?","ao":119.774,"bo":634.669,"both":5.636},"Survey 385 vs Survey 369":{"a":"S385","b":"S369","q":"Do the two 1857 Giraud surveys fit without overlap (shared line check)?","ao":640.687,"bo":640.305,"both":0}},"chain":[{"id":"L0","date":"03/19/1857","rec":"Dist. Book E No. 2 p. 266, rec. 04/04/1857; filed GLO 07/20/1857","type":"Survey (severance from the sovereign)","from":"State of Texas","to":"Buffalo Bayou, Brazos & Colorado Rail-Way Co. (on Land Scrip No. 222, issued 04/01/1856)","land":"Survey No. 385, Section 5, 640 acres, on the waters of Culebra Creek about 16 miles N 75 W of San Antonio","status":"READ","gap":null,"tract":"S385"},{"id":"L1","date":"about 08/21/1859","rec":"Patent No. 286, Vol. 4","type":"Patent","from":"State of Texas","to":"Saml. A. Maverick, assignee","land":"Survey 385, 640 ac","status":"READ","gap":null,"tract":null},{"id":"G1","date":"1859 to 1882","rec":"NOT FOUND","type":"Missing link","from":"Samuel A. Maverick (d. 1870) or his estate (Mary A. Maverick, Executrix)","to":"Anthony M. and/or Amanda J. Dignowity","land":"Survey 385","status":"OPEN","gap":true,"tract":null},{"id":"L2","date":"06/24/1882","rec":"Deed Vol 23 Pg 196-197; filed 06/28/1882, rec. 07/10/1882","type":"Warranty Deed","from":"Amanda J. Dignowity","to":"Charles Gass","land":"200 ac out of the NW corner of Survey 385 (4 calls, surveyed June 1882, County Surveyor's record p. 22)","status":"READ","gap":null,"tract":"D1882"},{"id":"L3","date":"01/13/1883","rec":"Deed Vol 21 Pg 599-600; filed 01/26/1883, rec. 02/19/1883","type":"Warranty Deed","from":"Amanda J. Dignowity","to":"Charles Gass","land":"300 ac, all the SW portion of Survey 385 outside the grantor's pasture; bounded N by Gass's land, E by the grantor's pasture fence, S by the N line of Survey 367 (Sarah Tyler), W by the E line of Survey 369 (C. Escalera)","status":"READ","gap":null,"tract":null},{"id":"L4","date":"02/20/1924","rec":"Vol 759 Pg 449, No. 82747; filed 03/04/1924, rec. 03/07/1924","type":"Partition Warranty Deed w/ VL","from":"Charles Gass, surviving husband of Susie Gass, dec'd, and all the children and only heirs of Susie Gass, with spouses","to":"Otto E. Gass, a single man","land":"Tract 1: 122.66 ac out of Survey 385 (Louis Polk, Co. Sur., 01/10/1924). Tract 2: 129.25 ac out of Survey 84","status":"READ","gap":null,"tract":"O1924"},{"id":"L5","date":"03/08/1968","rec":"Vol 5921 Pg 714","type":"Warranty Deed w/ VL","from":"Otto E. and Edna C. Gass","to":"Oscar Gass","land":"125.955 ac out of Survey 385, 'part of the Otto E. Gass Farm' (7 calls)","status":"READ","gap":null,"tract":"T1968"},{"id":"L6","date":"09/06/2005","rec":"Doc 20050205116, OPR 11628/218, rec. 09/07/2005","type":"Executor's Deed","from":"Oscar W. Gass, Indep. Executor, Estate of Catherine W. Gass, dec'd","to":"Oscar W. Gass, a single man","land":"125.955 ac, 'part of the Otto E. Gass Farm'","status":"READ","gap":null,"tract":null},{"id":"L7","date":"09/16/2026","rec":"Doc 20260184203, rec. 09/18/2026","type":"General Warranty Deed w/ VL","from":"James Michael McKee, Indep. Executor, Estate of Oscar W. Gass aka Oscar Willie Gass, dec'd","to":"Landman Development, LP","land":"125.409 ac (remainder of 125.955 ac), MTR survey 06/22/2026 rev. 08/31/2026","status":"READ","gap":null,"tract":"T2026"},{"id":"L8","date":"09/21/2026","rec":"Doc 20260221167, rec. 11/12/2026","type":"Certificate of Conversion","from":"Landman Development, LP (SOS 806483309)","to":"Landman Development, LLC","land":"All LP property","status":"READ","gap":null,"tract":null}],"seam":[[[-2.0642,-2.6399],[-0.7821,0.2526]],[[-0.7821,0.2526],[-5.3966,2.3584]]],"enc":[{"id":"E1a","rec":"08/19/1946","ref":"Vol 2285 Pg 470","type":"Electric line ROW (blanket)","parties":"Otto E. & Edna Gass to City of S.A. Electric & Gas System","effect":"affects","status":"READ","finding":"Blanket, 'along the general course now located'. Signed 11/16/1945. 2026 Exhibit B item 1.","end":null},{"id":"E1b","rec":"08/19/1946","ref":"Vol 2285 Pg 468","type":"Electric line ROW (blanket)","parties":"Robert & Emma Gass to City of S.A. Electric & Gas System","effect":"clear","status":"READ","finding":"Robert's land. Plotted: Robert's 1924 tract has 0.000 ac inside the 1968 or 2026 tract. Ask the title company to delete it from Exhibit B. To resolve: send the title company the plot showing 0.000 ac of Robert's tract inside the subject and ask that Exhibit B item 1 be limited to 2285/470.","end":null},{"id":"E2","rec":"11/08/1968","ref":"Vol 6059 Pg 254","type":"Pipeline ROW (Tract 47)","parties":"Oscar & Catherine Gass to Lo-Vaca Gathering Co.","effect":"affects","status":"READ (p1)","finding":"Exhibit B item 2; located on the MTR survey. To resolve: read the rest of 6059/254 (only p1 read) for width, assignment and abandonment terms; confirm its location on the MTR survey.","end":null},{"id":"E3","rec":"04/04/1983","ref":"OPR 2804/1105","type":"Declarations for CPS electric service","parties":"Oscar Gass","effect":"affects","status":"READ","finding":"Binds successors: division must follow City subdivision rules or utilities are withheld. Indexed under 'GAN OSCAR'. Exhibit B item 3. To resolve: no cure; carry as an exception and plan the plat to City subdivision rules.","end":null},{"id":"E4","rec":"01/09/1985","ref":"OPR 3300/1941, 3300/1944","type":"Out-conveyance and Easement / Authorization for Dedication","parties":"Oscar & Catherine Gass / John A. Senneff","effect":"benefit","status":"READ","finding":"0.489 ac, 60-ft strip conveyed out of the NW part. Appurtenant access easement over the strip and the Morgan tract to Gass Road benefits the subject; dedication-cooperation covenant binds it. Plotted: 0.487 ac inside 1968, 0.000 inside 2026.","end":null},{"id":"E5","rec":"05/11/1959","ref":"Vol 4293 Pg 506","type":"Oil and gas lease","parties":"Otto E. & Edna C. Gass to Hollaway et al.","effect":"released","status":"READ","finding":"Released in full 11/21/1960, Vol 4535 Pg 142.","end":1960},{"id":"E6","rec":"12/17/1936","ref":"DT 1570/300","type":"Deed of Trust","parties":"Otto E. & Edna C. Gass to Federal Land Bank of Houston","effect":"released","status":"INDEX","finding":"Released 03/03/1950, DT 2800/340.","end":1950},{"id":"E7","rec":"01/04/1937","ref":"Vol 1571 Pg 296-298","type":"Homestead designations","parties":"Otto E. & Edna C. Gass","effect":"info","status":"READ (p1)","finding":"23.56 ac out of Survey 385; 1936 survey by James C. Adams. To resolve: optional: pull Pg 298 to finish the homestead designation; no effect on title expected.","end":null},{"id":"E8","rec":"05/05/1975","ref":"Vol 7575 Pg 347, 351","type":"Affidavits of heirship, Otto E. Gass","parties":"H. E. Boenig; Otto Tezel","effect":"info","status":"READ (p1)","finding":"Supports the 1993 release by Otto's estate. To resolve: no action; supports the 1993 release.","end":null},{"id":"E9","rec":"09/21/2026","ref":"Doc 20260185129","type":"Deed of Trust, Security Agreement, Fixture Filing","parties":"Landman Development, LP to Texas Community Bank","effect":"lien","status":"SUMMARY","finding":"9,622,500 dollars; 125.409 ac plus 4.101 ac (129.51 ac). Purchase-money lien. To resolve: read the full 34-page DOT for release provisions (partial releases needed for each builder takedown).","end":null},{"id":"E10","rec":"09/22/2026","ref":"Docs 20260185733, 185734, 186155","type":"Earnest-money deeds of trust","parties":"Landman to M/I Homes (58.828 ac), Ashton, Perry Homes (64.452 ac)","effect":"lien","status":"SUMMARY","finding":"Builder deposits; second liens. To resolve: read each earnest-money DOT for its release trigger at lot closing.","end":null},{"id":"E11","rec":"09/22/2026","ref":"Docs 20260186414, 186421, 186422","type":"Subordination agreements","parties":"M/I Homes, Ashton and Perry, each with Landman, to Texas Community Bank","effect":"info","status":"READ (p1, 186414)","finding":"Builder DOTs subordinate to the TCB DOT. 186414 (pulled 12/13, 10 pp) is M/I's: subordinates the 58.828 ac earnest-money DOT 20260185733 to TCB DOT 20260185129; 131 fifty-foot lots in Sendero at Alamo Ranch. Indexed under 'LANDMAN DEVELOP0MENT LP' (typo), so a Landman name search misses it (C32). To resolve: no action; confirms lien priority (TCB first, builders second).","end":null},{"id":"E12","rec":"10/05/2026","ref":"Doc 20260194991","type":"Petition: Sendero Special Improvement District (LGC ch. 382)","parties":"Landman Development, LP to Bexar County Commissioners Court","effect":"pending","status":"READ (p1)","finding":"About 129.51 ac. Petition only. No order creating the district, and no assessment notice, is of record through 12/08/2026 (searched 'SENDERO SPECIAL IMPROVEMENT' and every Landman instrument). Get the Commissioners Court order and any assessment notice (Prop. Code §5.014) from the County before closing; report as a pending special assessment. To resolve: ask the Bexar County Commissioners Court clerk (or Landman's counsel) for the order creating the district, its date, and any recorded assessment notice; list the SID assessment as a Schedule B item once created.","end":null},{"id":"E13","rec":"11/05/2026","ref":"Doc 20260217166","type":"Utility Service Agreement","parties":"SAWS and Landman Development, LP","effect":"affects","status":"SUMMARY","finding":"125.96 ac. Read for covenants running with the land. To resolve: read the full 19-page SAWS agreement for covenants running with the land and capacity terms.","end":null},{"id":"X1","rec":"09/18/2026","ref":"Docs 20260184217, 184218","type":"Sewer easement and temporary construction easement","parties":"David Lee & Barbara Rose Gass to City of S.A./SAWS and to Landman","effect":"offsite","status":"READ (p1)","finding":"On the David Gass 119.833 ac in Survey 84. Off-site; the TCE benefits Landman.","end":null},{"id":"X2","rec":"09/18/2026","ref":"Doc 20260184216","type":"Special Warranty Deed w/ VL (companion tract)","parties":"David Lee & Barbara R. Gass to Landman Development, LP","effect":"info","status":"READ (pp1, 4-5)","finding":"4.101 ac out of Survey 385, part of the David Gass 5.969 ac (Doc 20050216328), from the south end of Gass Road to the NW line of the 125.955 ac. Not part of the subject, but it is the other 4.101 ac in the TCB DOT and the 129.51 ac PID, and appears to be the development's frontage to Gass Road. Same 9,622,500-dollar TCB loan. Was not in v2 (C33). To resolve: plot the 4.101 ac with the subject to confirm the shared line has no gap or overlap with the 125.409 ac, and confirm it carries the Gass Road access.","end":null}],"flags":[{"id":"F9","level":"surveyor","title":"5.1 to 5.6 ac of the SW part lies in Survey 369 on the record"},{"id":"G1","level":"title","title":"Missing link: Maverick to Dignowity"},{"id":"F1","level":"title","title":"Probate: Estate of Oscar W. Gass"},{"id":"F2","level":"title","title":"Probate: Estate of Catherine W. Gass"},{"id":"F11","level":"title","title":"Heirship of Susie Gass and probate of Charles Gass"},{"id":"F6","level":"title","title":"1924 vendor's lien on Otto's share"},{"id":"F3","level":"info","title":"125.955 less 0.489 is not 125.409"},{"id":"F7","level":"closed","title":"Closed: 1924 to 1968 acreage growth"},{"id":"F12","level":"info","title":"The 1924 partition was not equal"},{"id":"F4","level":"info","title":"Typo '125.995'"},{"id":"F5","level":"info","title":"BCAD instrument typo"},{"id":"F8","level":"info","title":"Owner name"}],"requirements":["Obtain probate proof for the Estate of Oscar W. Gass (will, letters, cause number) and for Cause No. 2005-PC-2271 (Catherine W. Gass) (T3).","Find or cure the Maverick-to-Dignowity link for Survey 385 (G1): request GLO Misc. Deeds file 129 from the GLO Archives; read Amanda J. Dignowity's other Survey 385 deeds for a source recital.","RPLS: resolve the Survey 385 / Survey 369 line on the SW part of the tract (F9) before platting; title: search the Survey 369 chain for the strip or rely on limitations.","Obtain the Commissioners Court order creating the Sendero Special Improvement District and any assessment notice (E12): none of record through 12/08/2026.","Ask the title company to delete the Robert Gass electric easement (2285/468) from Exhibit B: it plots off the tract (E1b).","Release or limitations position for the 1924 vendor's lien on Otto's share (F6)."],"tickets":[{"id":"T3","who":"Sal","text":"12/13: after Sal cleared the human check, the Bexar County Justice Portal (Smart Search, all locations and County Clerk) returned 'No cases match' for GASS, for 'Gass, Oscar', for the cause number, and for a control name ('Smith, John'). Anonymous searches return nothing, so these results prove nothing. Next: Sal signs in to the portal (Register / Sign In), or the Clerk's Probate Division is asked by phone for both files. Need the probated will, letters testamentary and the executor's power of sale. Clears F1 and F2."}],"sources":["Bexar County Clerk Official Records (bexar.tx.publicsearch.us): grantor and grantee indexes 1837 to 12/08/2026, plus Advanced Search by volume and page and by grantor/grantee pair. Page images read for every READ item. 12/13: Maverick-to-Dignowity (all 11 entries), grantee DIGNOWITY 1855-1883 (148 entries), Sendero, and Landman Development (all 27 entries) re-searched.","Texas General Land Office, Land Grant Database: Bexar Scrip File 423, Abstract 98 (Survey 385) and Bexar Donation File 1498, Abstract 225 (Survey 369). GLO Miscellaneous Deeds (file 129) is not online.","BCAD 2026 roll (matching only).","Not yet searched: Bexar County probate records (Justice Portal human check, ticket T3). District court, federal court, UCC, tax and judgment searches are out of scope for this abstract."]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yearOf=s=>{const m=String(s).match(/\b(1[89]\d\d|20\d\d)\b/);return m?+m[1]:null};
+window.STRATA={D,yearOf};
+
+/* figures */
+const links=D.chain.filter(c=>!c.gap).length,gaps=D.chain.filter(c=>c.gap).length,open=D.flags.filter(f=>f.level==='title'||f.level==='surveyor').length;
+$('figs').innerHTML=[[links,'links proven, 1857 to 2026'],[gaps,'missing link, 1859 to 1882',1],[D.wedge_ac.toFixed(2),'acres in Survey 369',1],[open,'flags need title or survey action']].map(([b,s,h])=>`<div class="${h?'hot':''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('wac').textContent=D.wedge_ac.toFixed(2);
+
+/* encumbrance list */
+const eff={affects:'affects',lien:'lien',pending:'pending',benefit:'benefit',released:'released',info:'info',clear:'clear',offsite:'offsite'};
+const shown=['affects','lien','pending','benefit','released'];
+$('encleg').innerHTML=shown.map(k=>`<span><i style="background:var(--e-${k})"></i>${k}</span>`).join('');
+/* what land each matter covers (fp: subject = the tract as held at the time; R1924 / S1985 = that record tract) */
+const SCOPE={
+ E1a:{fp:'subject',note:"Blanket: the whole of Otto Gass's land, along the line as built. Still on the 2026 title (Exhibit B item 1)."},
+ E1b:{fp:'R1924',note:"Robert Gass's 1924 tract, next door. It plots 0.000 ac inside the subject, so it never touches this land: ask the title company to drop it."},
+ E2:{fp:'subject',note:"A pipeline right-of-way, located on the MTR survey. Its strip is not plotted in this data."},
+ E3:{fp:'subject',note:"Binds the whole tract and its successors: divide it under City subdivision rules or utilities are withheld."},
+ E4:{fp:'S1985',note:"The 60-ft Senneff strip, conveyed out in 1985. Access to Gass Road over it benefits the tract."},
+ E5:{fp:'subject',note:"Oil and gas lease on Otto Gass's land. Released in full 11/21/1960."},
+ E6:{fp:'subject',note:"Deed of trust on Otto Gass's land to the Federal Land Bank. Released 03/03/1950."},
+ E9:{fp:'subject',note:"Senior lien: $9,622,500 over the 125.409 ac plus the 4.101 ac companion tract (not drawn). Each builder takedown needs a partial release."},
+ E10:{fp:'subject',part:true,note:"Builder earnest-money liens on parts of the tract (M/I Homes 58.828 ac, Perry Homes 64.452 ac). The parts are not plotted here. Subordinate to E9 (E11)."},
+ E12:{fp:'subject',note:"Petition for the Sendero Special Improvement District, about 129.51 ac. No creating order or assessment notice is of record yet."},
+ E13:{fp:'subject',note:"SAWS utility service agreement over 125.96 ac: covenants that run with the land still to be read."}};
+window.STRATA.SCOPE=SCOPE;
+$('enclist').innerHTML=D.enc.filter(e=>shown.includes(e.effect)).map(e=>`<li><span class="m">${esc(e.id)}</span><span>${esc(e.type)} <span class="chip" style="color:var(--e-${esc(e.effect)})">${esc(e.effect)}</span><br><span class="m">${esc(e.rec)} · ${esc(e.ref)}</span></span></li>`).join('');
+$('reqlist').innerHTML=D.requirements.map((r,i)=>`<li><span class="m">${i+1}</span><span>${esc(r)}</span></li>`).join('');
+
+/* rail */
+const secs=[...document.querySelectorAll('.ch')];
+const names=['Start','1856','1857','1859','1882','1924','1968','1985','2026','F9','Liens','Open','Explore'];
+$('rail').innerHTML=secs.map((s,i)=>`<a href="#${s.id}" data-i="${i}"><span>${names[i]}</span><i></i></a>`).join('');
+
+/* cards in view */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('in')},{threshold:.25});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+/* lightbox */
+document.addEventListener('click',e=>{const f=e.target.closest('figure.scan');if(f){const lb=$('lightbox');lb.querySelector('img').src=f.dataset.full;lb.querySelector('img').alt=f.querySelector('img').alt;lb.classList.add('on');return;}if(e.target.closest('#lightbox'))$('lightbox').classList.remove('on');});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lightbox').classList.remove('on')});
+
+/* color scheme follows the system, or the viewer's own setting */
+new MutationObserver(()=>dispatchEvent(new Event('strata-theme'))).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>dispatchEvent(new Event('strata-theme')));
+$('explorebtn').onclick=()=>$('explore').scrollIntoView({behavior:'smooth'});
+
+/* ledger timeline */
+const Y0=1850,Y1=2030,px=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%',CERT=yearOf(D.certified)||2026;
+const ticks=[1860,1880,1900,1920,1940,1960,1980,2000,2020];
+let h=`<div class="ax"><div class="n"></div><div class="tr">${ticks.map(t=>`<span style="left:${px(t)}">${t}</span>`).join('')}</div></div><h3>Who held it</h3>`;
+const ch=D.chain;
+ch.forEach((c,i)=>{let a,b,cls='',col='var(--c1968)';
+  if(c.gap){const ys=String(c.date).match(/\d{4}/g)||[];a=+ys[0];b=+ys[1]||a;cls='gap';}
+  else{a=yearOf(c.date);const nx=ch.slice(i+1).find(x=>!x.gap&&yearOf(x.date)>=a&&x.to!==c.to);b=nx?(ch[i+1].gap?yearOf(ch[i+1].date):yearOf(nx.date)):CERT;if(!nx)cls='open';
+    col=a<1882?'var(--c1857)':a<1924?'var(--c1882)':a<1968?'var(--c1924)':a<2026?'var(--c1968)':'var(--c2026)';}
+  const w=Math.max(.5,(b-a)/(Y1-Y0)*100);
+  h+=`<div class="row"><div class="n"><span class="m">${esc(c.id)}</span>${esc(c.to)}</div><div class="tr"><i class="${cls}" title="${esc(c.date+' · '+c.type)}" style="left:${px(a)};width:${w.toFixed(2)}%;background:${col};border-left-color:${col};color:${col};animation-delay:${(i*.06).toFixed(2)}s"></i></div></div>`;});
+h+=`<h3>What rode on it</h3>`;
+D.enc.forEach((e,i)=>{const a=yearOf(e.rec),b=e.end||CERT,col=`var(--e-${e.effect})`;const w=Math.max(.5,(b-a)/(Y1-Y0)*100);
+  const fx=(window.STRATA.SCOPE[e.id]?.note)||String(e.finding||'').split(/(?<=\.)\s/)[0];
+  h+=`<div class="row enc"><div class="n"><span class="m">${esc(e.id)}</span>${esc(e.type)} <span class="chip" style="color:${col}">${esc(e.effect)}</span><span class="fx">${esc(fx)}</span></div><div class="tr"><i class="${e.end?'':'open'}" title="${esc(e.rec+' · '+e.ref+' · '+e.effect)}" style="left:${px(a)};width:${w.toFixed(2)}%;background:${col};color:${col};animation-delay:${(i*.05).toFixed(2)}s"></i></div></div>`;});
+$('tl').innerHTML=h;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('tl').classList.add('go');o.disconnect()}},{threshold:.1}).observe($('tl'));
+$('foot').innerHTML=`<p>${esc(D.status)} Job ${esc(D.job)}. Record certified through ${esc(D.certified)}; prepared ${esc(D.prepared)}. Shapes are the record calls placed in one frame (Get-ChainGeometry); heights are years of recording, not elevation. Original survey scans: Texas General Land Office. Full report with every call, closure and schedule: <a href="../210062-report/">Chain of title 210062</a>.</p>`;
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Line2} from 'three/addons/lines/Line2.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
+
+const {D,yearOf}=window.STRATA;
+const $=id=>document.getElementById(id);
+const T={};D.tracts.forEach(t=>T[t.id]=t);
+const YS=.035,Y=y=>(y-1857)*YS,H=Y(2026);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=$('stage'),labels=$('labels');
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){$('nowebgl').style.display='block';throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.append(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,.05,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334455,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(4,10,6);scene.add(sun);
+
+/* colors from CSS (light-dark aware) */
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const cv=n=>{probe.style.color=`var(${n})`;return new THREE.Color(getComputedStyle(probe).color)};
+const colorOf=id=>({S385:'--c1857',S369:'--acc',D1882:'--c1882',O1924:'--c1924',T1968:'--c1968',T2026:'--c2026',S1985:'--c1985'}[id]||'--cadj');
+
+/* geometry helpers: plan (E,N) in kft -> world (x, y=year, z=-N) */
+const V=(p,y)=>new THREE.Vector3(p[0],y,-p[1]);
+const open=m=>{const a=m.slice();const f=a[0],l=a[a.length-1];if(f[0]===l[0]&&f[1]===l[1])a.pop();return a};
+const centroid=m=>{let a=0,x=0,y=0;const r=open(m).concat([open(m)[0]]);for(let i=0;i<r.length-1;i++){const c=r[i][0]*r[i+1][1]-r[i+1][0]*r[i][1];a+=c;x+=(r[i][0]+r[i+1][0])*c;y+=(r[i][1]+r[i+1][1])*c}a/=2;return[x/(6*a),y/(6*a)]};
+function prismGeo(m){const s=new THREE.Shape(open(m).map(p=>new THREE.Vector2(p[0],p[1])));const g=new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.rotateX(-Math.PI/2);return g;}
+const lineMats=[];
+function fat(points,width,cssVar,dashed){const g=new LineGeometry();g.setPositions(points.flatMap(v=>[v.x,v.y,v.z]));
+  const m=new LineMaterial({linewidth:width,transparent:true,depthWrite:false,dashed:!!dashed,dashSize:.06,gapSize:.05,worldUnits:false});m.userData.css=cssVar;lineMats.push(m);
+  const l=new Line2(g,m);if(dashed)l.computeLineDistances();return l;}
+const ringPts=(m,y,s=1,c)=>{c=c||centroid(m);const r=open(m).map(p=>V([c[0]+(p[0]-c[0])*s,c[1]+(p[1]-c[1])*s],y));r.push(r[0].clone());return r;};
+
+/* registry: everything fades by year and by chapter focus */
+const objs=[];
+function reg(o){o.cur=0;o.parts=o.parts||[];objs.push(o);if(o.obj)scene.add(o.obj);return o;}
+const part=(mat,base,css)=>({mat,base,css});
+
+/* --- tracts --- */
+const life={D1882:[1882,1924],O1924:[1924,1968],T1968:[1968,2026]};
+for(const t of D.tracts){
+  const css=colorOf(t.id),grp=new THREE.Group();
+  const g=prismGeo(t.m);
+  const isChain=!!life[t.id];
+  const y0=t.id==='S369'?1857:t.year,y1=isChain?life[t.id][1]:null;
+  const fillOp=t.id==='T2026'?.28:isChain?.16:t.id==='S385'||t.id==='S369'?.055:.1;
+  const fm=new THREE.MeshStandardMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,roughness:.55,metalness:.05});
+  const mesh=new THREE.Mesh(g,fm);mesh.userData.tract=t.id;grp.add(mesh);
+  const em=new THREE.LineBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+  grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,20),em));
+  grp.position.y=Y(y0);
+  const thick=t.id==='T2026'?.07:t.id==='S1985'?.05:.028;
+  const parts=[part(fm,fillOp,css),part(em,isChain?.55:.45,css)];
+  // crisp outline on top
+  const topLine=fat(ringPts(t.m,0),t.id==='T2026'?3:t.role==='chain'||t.id==='S385'?2:1.2,css,t.role==='context');
+  parts.push(part(topLine.material,t.role==='context'?.55:.95,css));
+  const lift=new THREE.Group();lift.add(topLine);scene.add(lift);
+  const c=centroid(t.m);
+  reg({key:t.id,y0,y1,thick,obj:grp,lift,parts,mesh,label:{text:{S385:'Survey 385',S369:'Survey 369',D1882:'200 ac, 1882',R1924:'Robert, 1924',O1924:'Otto, 1924',O1924B:'Otto, Sur. 84',F1924:'Fritz, 1924',T1968:'125.955 ac, 1968',S1985:'Senneff strip',T2026:'125.409 ac, 2026'}[t.id]||t.id,sub:t.acres.toFixed(2)+' ac',at:c},t});
+}
+/* S385 corner monuments: faint pillars through all time */
+{const pts=[];for(const p of open(T.S385.m)){pts.push(V(p,0),V(p,H+.25));}
+ const g=new THREE.BufferGeometry().setFromPoints(pts),m=new THREE.LineDashedMaterial({transparent:true,opacity:0,dashSize:.05,gapSize:.09,depthWrite:false});
+ const l=new THREE.LineSegments(g,m);l.computeLineDistances();reg({key:'S385',y0:1857,obj:l,parts:[part(m,.22,'--c1857')]});}
+/* G1: the missing link, S385 outline flickering 1859..1882 */
+{const grp=new THREE.Group();const a=fat(ringPts(T.S385.m,Y(1859)),1.6,'--acc',true),b=fat(ringPts(T.S385.m,Y(1882)),1.6,'--acc',true);grp.add(a,b);
+ const pts=[];for(const p of open(T.S385.m))pts.push(V(p,Y(1859)),V(p,Y(1882)));
+ const vm=new THREE.LineDashedMaterial({transparent:true,opacity:0,dashSize:.04,gapSize:.06,depthWrite:false});const vl=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),vm);vl.computeLineDistances();grp.add(vl);
+ const pat=fat(ringPts(T.S385.m,Y(1859)),2.2,'--c1857');grp.add(pat);
+ reg({key:'G1',y0:1859,obj:grp,flicker:true,parts:[part(a.material,.9,'--acc'),part(b.material,.9,'--acc'),part(vm,.6,'--acc'),part(pat.material,.8,'--c1857')],
+   label:{text:'Missing link',sub:'1859 to 1882',at:centroid(T.S385.m),y:Y(1870.5)}});}
+/* residual needles */
+function needles(id,k,key){const t=T[id],tg=T[t.fit.target],y=Y(tg.year)+.004;const pts=[],dots=[];
+  for(const [i,j] of t.fit.res){const a=tg.m[j],b=t.m[i];pts.push(V(a,y),V([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],y));dots.push(V(a,y));}
+  const grp=new THREE.Group();const m=new THREE.LineBasicMaterial({transparent:true,opacity:0,depthWrite:false});grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),m));
+  const dm=new THREE.PointsMaterial({size:7,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false});grp.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dots),dm));
+  return reg({key,y0:tg.year,obj:grp,parts:[part(m,1,'--acc'),part(dm,1,'--acc')],tog:'fit'});}
+needles('O1924',20,'RES1');needles('T1968',50,'RES2');
+/* F9: seam wall and wedge */
+{const grp=new THREE.Group(),m=new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
+ const sb=T.T2026.m,ex=.45,inB=p=>p[0]>Math.min(...sb.map(q=>q[0]))-ex&&p[0]<Math.max(...sb.map(q=>q[0]))+ex&&p[1]>Math.min(...sb.map(q=>q[1]))-ex&&p[1]<Math.max(...sb.map(q=>q[1]))+ex;
+ const seam=D.seam.map(([a,b])=>{let t0=null,t1=null;for(let i=0;i<=400;i++){const t=i/400,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];if(inB(p)){if(t0===null)t0=t;t1=t;}}
+   return t0===null?null:[[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1]];}).filter(Boolean);
+ for(const [a,b] of seam){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const g=new THREE.PlaneGeometry(L,H+.4);const w=new THREE.Mesh(g,m);
+   w.position.set((a[0]+b[0])/2,(H+.4)/2,-(a[1]+b[1])/2);w.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);grp.add(w);}
+ const sl=seam.map(([a,b])=>fat([V(a,H+.4),V(b,H+.4)],2,'--acc'));sl.forEach(l=>grp.add(l));
+ reg({key:'SEAM',y0:1857,obj:grp,parts:[part(m,.16,'--acc'),...sl.map(l=>part(l.material,.9,'--acc'))]});}
+{const g=prismGeo(D.wedge),m=new THREE.MeshStandardMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,emissiveIntensity:.7});
+ const w=new THREE.Mesh(g,m);w.scale.y=.12;w.position.y=H+.075;w.userData.tract='WEDGE';
+ const l=fat(ringPts(D.wedge,H+.2),2.6,'--acc');
+ reg({key:'WEDGE',y0:2026,obj:w,extra:[l],pulse:m,parts:[part(m,.85,'--acc'),part(l.material,1,'--acc')],label:{text:D.wedge_ac.toFixed(2)+' ac in Survey 369',sub:'flag F9',at:centroid(D.wedge),y:H+.32}});scene.add(l);}
+/* encumbrance rings */
+const activeAt=y=>y<1924?'D1882':y<1968?'O1924':y<2026?'T1968':'T2026';
+{let stack=0;const used={};
+ for(const e of D.enc){if(['clear','offsite','info'].includes(e.effect))continue;
+   let y=yearOf(e.rec);let yy=Y(y);if(y>=2026){yy=H+.16+.075*stack++;}else{used[y]=(used[y]||0)+1;yy+=.03*(used[y]-1);}
+   const t=T[activeAt(y)],css='--e-'+e.effect;const l=fat(ringPts(t.m,yy,1.09+(y>=2026?.025*stack:0)),e.effect==='lien'?2.4:1.8,css,e.effect==='released');
+   const c=centroid(t.m);let far=open(t.m).reduce((b,p)=>p[0]>b[0]?p:b,[-1e9,0]);far=[c[0]+(far[0]-c[0])*1.12,c[1]+(far[1]-c[1])*1.12];
+   reg({key:'ENC',id:e.id,y0:y,obj:l,tog:'enc',parts:[part(l.material,e.effect==='released'?.55:.95,css)],label:{text:e.id,sub:'',at:far,y:yy,cls:'ring',css}});}}
+/* scan plane, ground grid, depth staff */
+function gridTex(){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.strokeStyle='#fff';
+  for(let i=0;i<=40;i++){x.globalAlpha=i%5?0.35:0.9;x.lineWidth=i%5?1:1.6;const p=i/40*1024;x.beginPath();x.moveTo(p,0);x.lineTo(p,1024);x.stroke();x.beginPath();x.moveTo(0,p);x.lineTo(1024,p);x.stroke();}
+  const m=document.createElement('canvas');m.width=m.height=1024;const y=m.getContext('2d');const g=y.createRadialGradient(512,512,40,512,512,512);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');y.fillStyle=g;y.fillRect(0,0,1024,1024);y.globalCompositeOperation='destination-in';y.drawImage(c,0,0);
+  const t=new THREE.CanvasTexture(m);t.anisotropy=4;return t;}
+const gtex=gridTex();
+const all=D.tracts.filter(t=>['S385','S369','O1924B','R1924','F1924'].includes(t.id)).flatMap(t=>t.m);
+const bx={x0:Math.min(...all.map(p=>p[0])),x1:Math.max(...all.map(p=>p[0])),n0:Math.min(...all.map(p=>p[1])),n1:Math.max(...all.map(p=>p[1]))};
+const cx=(bx.x0+bx.x1)/2,cn=(bx.n0+bx.n1)/2;
+const groundM=new THREE.MeshBasicMaterial({map:gtex,transparent:true,opacity:.16,depthWrite:false});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(20,20),groundM);ground.rotation.x=-Math.PI/2;ground.position.set(cx,-.005,-cn);scene.add(ground);
+const scanM=new THREE.MeshBasicMaterial({map:gtex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+const scan=new THREE.Mesh(new THREE.PlaneGeometry(11,11),scanM);scan.rotation.x=-Math.PI/2;scan.position.set(cx,0,-cn);scene.add(scan);
+const staffP=[bx.x1+.9,bx.n0-.4];
+{const pts=[V(staffP,0),V(staffP,H+.1)];for(let y=1860;y<=2026;y+=10)pts.push(V(staffP,Y(y)),V([staffP[0]+(y%50===0?.22:.11),staffP[1]],Y(y)));
+ const m=new THREE.LineBasicMaterial({transparent:true,opacity:.5});scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),m));m.userData.css='--mute';lineMats.push(m);}
+
+/* labels */
+const LB=[];
+function mkLabel(text,sub,cls,css){const d=document.createElement('div');d.className='lb '+(cls||'');d.innerHTML=`${text}${sub?`<b>${sub}</b>`:''}`;if(css)d.style.color=`var(${css})`;labels.append(d);return d;}
+for(const o of objs)if(o.label){const L=o.label;o.lel=mkLabel(L.text,L.sub,L.cls,L.css||(o.t?colorOf(o.key):null));o.lpos=V(L.at,L.y??(o.y0?Y(o.y0)+(o.thick||.03)+.04:0));LB.push(o);}
+const yrLabels=[1857,1882,1924,1968,1985,2026].map(y=>({el:mkLabel(String(y),'','yr'),p:V([staffP[0]+.3,staffP[1]],Y(y))}));
+const nowEl=mkLabel('1856','','now'),nowP=V([staffP[0]+.3,staffP[1]],0);
+
+/* recolor on theme */
+function recolor(){for(const o of objs)for(const p of o.parts)if(p.css){p.mat.color=cv(p.css);if(p.mat.emissive)p.mat.emissive=cv(p.css).multiplyScalar(.25);}
+  for(const m of lineMats)if(m.userData.css&&!objs.some(o=>o.parts.some(p=>p.mat===m)))m.color=cv(m.userData.css);
+  groundM.color=cv('--ink');scanM.color=cv('--acc');}
+recolor();addEventListener('strata-theme',()=>requestAnimationFrame(recolor));
+
+/* chapters: camera keyframes (az from south, clockwise; el up; d distance) */
+const sub=centroid(T.T2026.m),c385=centroid(T.S385.m),cW=centroid(D.wedge);
+const KF=[
+ {t:[sub[0],H*.5,sub[1]],az:38,el:18,d:19,yr:2026,f:['*'],lab:[]},
+ {t:[c385[0],0,c385[1]],az:20,el:62,d:14,yr:1856.3,f:['*'],lab:[]},
+ {t:[cx,0,cn],az:8,el:76,d:19,yr:1857.6,f:['S385','S369'],lab:['S385','S369']},
+ {t:[c385[0],Y(1868),c385[1]],az:52,el:20,d:15,yr:1881.6,f:['S385','G1'],lab:['G1']},
+ {t:[centroid(T.D1882.m)[0],Y(1882),centroid(T.D1882.m)[1]],az:332,el:42,d:10,yr:1883,f:['D1882','S385'],lab:['D1882']},
+ {t:[sub[0],Y(1924),sub[1]+.6],az:18,el:58,d:11,yr:1924.6,f:['O1924','R1924','F1924','O1924B','D1882'],lab:['O1924','R1924','F1924','O1924B']},
+ {t:[sub[0],Y(1968),sub[1]],az:300,el:50,d:8.5,yr:1968.6,f:['O1924','T1968','RES1'],lab:['O1924','T1968']},
+ {t:[centroid(T.S1985.m)[0],Y(1985),centroid(T.S1985.m)[1]],az:215,el:40,d:5.2,yr:2005.5,f:['S1985','T1968'],lab:['S1985']},
+ {t:[sub[0],H*.92,sub[1]],az:160,el:50,d:10,yr:2026,f:['T2026','T1968','RES2'],lab:['T2026']},
+ {t:[cW[0]+.25,H,cW[1]],az:118,el:30,d:5.2,yr:2026,f:['WEDGE','SEAM','S369','T2026','S385'],lab:['WEDGE']},
+ {t:[sub[0],H*.58,sub[1]],az:118,el:12,d:15,yr:2026,f:['ENC','T2026','T1968','O1924','D1882'],lab:['ENC']},
+ {t:[sub[0],H*.45,sub[1]],az:28,el:26,d:14,yr:2026,f:['*'],lab:['G1','WEDGE','T2026']},
+ {t:[sub[0],H*.45,sub[1]],az:28,el:26,d:14,yr:2026,f:['*'],lab:['T2026','S385','S369']}
+];
+const camOf=k=>{const a=k.az*Math.PI/180,e=k.el*Math.PI/180,t=new THREE.Vector3(k.t[0],k.t[1],-k.t[2]);
+  const asp=innerWidth/innerHeight,d=k.d*(asp<1?Math.min(1.7,.85/asp):1);
+  return{t,p:t.clone().add(new THREE.Vector3(Math.sin(a)*Math.cos(e)*d,Math.sin(e)*d,Math.cos(a)*Math.cos(e)*d))};};
+
+/* scroll -> float chapter */
+const secs=[...document.querySelectorAll('.ch')],rail=[...document.querySelectorAll('#rail a')];
+function chapterF(){const mid=scrollY+innerHeight/2;const c=secs.map(s=>s.offsetTop+s.offsetHeight/2);
+  if(mid<=c[0])return 0;for(let i=0;i<c.length-1;i++)if(mid<c[i+1])return i+(mid-c[i])/(c[i+1]-c[i]);return c.length-1;}
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+
+/* explore */
+const controls=new OrbitControls(camera,renderer.domElement);controls.enabled=false;controls.enableZoom=false;controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;
+let exploring=false,manualYear=null,playing=false,showEnc=true,showFit=true;
+const dock={yr:$('yr'),yv:$('yv')};
+dock.yr.oninput=()=>{manualYear=+dock.yr.value;playing=false;$('play').textContent='Play';};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';if(playing&&(manualYear??2026)>=2025.5)manualYear=1856;};
+$('tenc').onclick=e=>{showEnc=!showEnc;e.currentTarget.setAttribute('aria-pressed',showEnc)};
+$('tfit').onclick=e=>{showFit=!showFit;e.currentTarget.setAttribute('aria-pressed',showFit)};
+const dolly=s=>{const v=camera.position.clone().sub(controls.target).multiplyScalar(s);if(v.length()>1.5&&v.length()<40)camera.position.copy(controls.target).add(v);};
+$('zin').onclick=()=>dolly(.8);$('zout').onclick=()=>dolly(1.25);
+$('reset').onclick=()=>{const c=camOf(KF[12]);camera.position.copy(c.p);controls.target.copy(c.t);manualYear=null;dock.yr.value=2026;};
+
+/* hover */
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=$('tip');let hoverOK=false;
+renderer.domElement.addEventListener('pointermove',e=>{if(!exploring){tip.style.opacity=0;return}const r=renderer.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);hoverOK=true;tip.style.left=Math.min(innerWidth-290,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
+renderer.domElement.addEventListener('pointerleave',()=>{hoverOK=false;tip.style.opacity=0});
+const encTip=id=>{const e=D.enc.find(x=>x.id===id),sc=window.STRATA.SCOPE[id];return e?`<b>${e.id} · ${e.type} (${e.effect})</b>${sc.note}`:''};
+const tipFor=id=>{if(id==='WEDGE')return`<b>${D.wedge_ac.toFixed(2)} ac of the 2026 tract in Survey 369</b>Flag F9. Wedge about 180 ft wide along the 1857 line.`;
+  const t=T[id];if(!t)return'';const r=t.ratio?'1:'+t.ratio.toLocaleString('en-US'):'exact';
+  return`<b>${t.year} · ${t.label}</b>${t.acres.toFixed(3)} ac computed, ${(+t.stated).toFixed(3)} stated. Closes ${r}${t.fit?`. Fits ${T[t.fit.target].year} at ${t.fit.rms} ft rms`:''}.`;};
+
+/* resize */
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  if(w>=760)camera.setViewOffset(w,h,-w*.17,0,w,h);else camera.setViewOffset(w,h,0,h*.2,w,h);
+  camera.updateProjectionMatrix();for(const m of lineMats)if(m.resolution)m.resolution.set(w,h);}
+new ResizeObserver(size).observe(document.body);size();
+
+/* loop */
+const curP=new THREE.Vector3(),curT=new THREE.Vector3();let first=true,last=performance.now(),yrNow=1856;
+const tmp=new THREE.Vector3();
+let snap=false;
+function frame(now,manual){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const time=now/1000;
+  const f=chapterF(),i=Math.min(KF.length-2,Math.floor(f)),u=ss(.18,.82,f-i);
+  const A=KF[i],B=KF[i+1],ca=camOf(A),cb=camOf(B);
+  const wasEx=exploring;exploring=f>KF.length-1.35&&$('ledger').getBoundingClientRect().top>innerHeight*.55;
+  if(exploring!==wasEx){document.body.classList.toggle('explore',exploring);controls.enabled=exploring;if(exploring){if(first){const c=camOf(KF[12]);curP.copy(c.p);curT.copy(c.t);first=false;}camera.position.copy(curP);controls.target.copy(curT);}else{tip.style.opacity=0;manualYear=null;playing=false;$('play').textContent='Play';}}
+  let yr=A.yr+(B.yr-A.yr)*u;
+  if(exploring){if(playing){manualYear=Math.min(2026,(manualYear??1856)+dt*14.2);if(manualYear>=2026){playing=false;$('play').textContent='Play';}dock.yr.value=manualYear;}
+    if(manualYear!=null)yr=manualYear;dock.yv.textContent=Math.floor(yr);controls.update();curP.copy(camera.position);curT.copy(controls.target);}
+  else{let p=ca.p.clone().lerp(cb.p,u),t=ca.t.clone().lerp(cb.t,u);
+    if(!reduce){const w=Math.sin(time*.13)*.05;p.sub(t).applyAxisAngle(new THREE.Vector3(0,1,0),w).add(t);}
+    if(first){curP.copy(p);curT.copy(t);first=false;}const k=reduce||snap?1:1-Math.pow(.0009,dt);curP.lerp(p,k);curT.lerp(t,k);camera.position.copy(curP);camera.lookAt(curT);}
+  yrNow+=(yr-yrNow)*(reduce||snap?1:1-Math.pow(.002,dt));
+  const yv=yrNow;
+  const SPECIAL=['RES1','RES2','SEAM','ENC'];const inF=(k,set)=>set.includes(k)||(set.includes('*')&&!SPECIAL.includes(k));
+  for(const o of objs){
+    let ap=Math.min(1,Math.max(0,(yv-o.y0+.5)/.5));
+    if(o.tog==='enc'&&!showEnc&&exploring)ap=0;if(o.tog==='fit'&&!showFit&&exploring)ap=0;
+    const fa=inF(o.key,A.f)?1:(o.key==='RES1'||o.key==='RES2'||o.key==='ENC'||o.key==='SEAM'||o.key==='WEDGE'||o.key==='G1')?0:.2;
+    const fb=inF(o.key,B.f)?1:(o.key==='RES1'||o.key==='RES2'||o.key==='ENC'||o.key==='SEAM'||o.key==='WEDGE'||o.key==='G1')?0:.2;
+    let fo=exploring?((['RES1','RES2'].includes(o.key))?(showFit?.9:0):1):fa+(fb-fa)*u;
+    if(exploring&&o.key==='G1')fo=yv<1882.5?1:.5;
+    let tgt=ap*fo;
+    if(o.flicker&&!reduce)tgt*=.55+.45*Math.abs(Math.sin(time*7.3)*Math.sin(time*2.1+1));
+    o.cur+=(tgt-o.cur)*(snap?1:Math.min(1,dt*7));
+    for(const p of o.parts){p.mat.opacity=p.base*o.cur;p.mat.visible=o.cur>.004;}
+    if(o.extra)for(const x of o.extra)x.visible=o.cur>.004;
+    if(o.y1){const g=Math.min(1,Math.max(.004,(yv-o.y0)/(o.y1-o.y0)));o.obj.scale.y=Math.max(.012,g*(Y(o.y1)-Y(o.y0)));o.lift.position.y=Y(o.y0)+o.obj.scale.y;}
+    else if(o.thick){o.obj.scale.y=o.thick;if(o.lift)o.lift.position.y=Y(o.y0)+o.thick;}
+    if(o.pulse&&!reduce)o.pulse.emissiveIntensity=.5+.5*Math.sin(time*3);
+  }
+  scan.position.y=Y(Math.min(2026,yv));scanM.opacity=(yv<2025.6?.16:.05)*(1-ss(2023,2026,yv)*.6);
+  /* labels */
+  const W=innerWidth,Hh=innerHeight;
+  const lab=k=>{const la=A.lab.includes(k)?1-u:0,lb=B.lab.includes(k)?u:0;return Math.max(la,lb)};
+  for(const o of LB){let a=o.cur*(exploring?((o.key==='ENC'?(showEnc?1:0):['T2026','S385','S369','WEDGE','G1'].includes(o.key)?1:0)):lab(o.key));
+    const p=o.lpos.clone();if(o.y1)p.y=Y(o.y0)+o.obj.scale.y+.05;
+    p.project(camera);if(p.z>1||a<.02){o.lel.style.opacity=0;continue;}
+    o.lel.style.opacity=a.toFixed(3);o.lel.style.transform=`translate(${((p.x+1)/2*W).toFixed(1)}px,${((1-p.y)/2*Hh).toFixed(1)}px) translate(-50%,-120%)`;}
+  for(const L of yrLabels){const p=L.p.clone().project(camera);const vis=Y(+L.el.textContent)<=Y(yv)+.01;L.el.style.opacity=vis&&p.z<1?.85:0;L.el.style.transform=`translate(${((p.x+1)/2*W).toFixed(1)}px,${((1-p.y)/2*Hh).toFixed(1)}px) translate(0,-50%)`;}
+  {const p=nowP.clone();p.y=Y(Math.min(2026,yv));p.project(camera);nowEl.textContent=Math.floor(yv);nowEl.style.opacity=f<.5?0:1;nowEl.style.transform=`translate(${((p.x+1)/2*W).toFixed(1)}px,${((1-p.y)/2*Hh).toFixed(1)}px) translate(36px,-50%)`;}
+  /* hover */
+  if(exploring&&hoverOK){ray.setFromCamera(mouse,camera);const cand=objs.filter(o=>o.mesh||o.key==='WEDGE').map(o=>o.mesh||o.obj).concat(objs.filter(o=>o.meshes).flatMap(o=>o.meshes)).filter(m=>m.visible&&m.material.visible&&m.material.opacity>.03);const hits=ray.intersectObjects(cand,false);
+    const ud=hits[0]?.object.userData||{};const html=ud.enc?encTip(ud.enc):ud.tract?tipFor(ud.tract):'';if(html){tip.innerHTML=html;tip.style.opacity=1}else tip.style.opacity=0;}
+  /* progress + rail */
+  const doc=document.documentElement;$('prog').style.width=(scrollY/(doc.scrollHeight-innerHeight)*100).toFixed(2)+'%';
+  const ri=Math.round(f);rail.forEach((a,j)=>a.classList.toggle('on',j===ri));
+  renderer.render(scene,camera);if(!manual)requestAnimationFrame(frame);
+}
+/* test hook: settle the scene at the current scroll position in one frame */
+window.__strataSnap=()=>{snap=true;frame(performance.now(),true);snap=false;};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
